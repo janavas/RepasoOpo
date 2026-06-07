@@ -1,0 +1,736 @@
+
+<!-- saved from url=(0059)file:///C:/Users/josea/Downloads/plan-repaso-oposicion.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+  :root{
+    --paper:#f3ece0;
+    --paper-2:#ece2d2;
+    --card:#fbf7ef;
+    --ink:#2a2420;
+    --ink-soft:#6a5f53;
+    --line:#d8cdba;
+    --ox:#7c2230;        /* oxblood / burdeos */
+    --ox-soft:#a8434f;
+    --teal:#2f5d52;
+    --ochre:#b07a2c;
+    --gold:#caa64a;
+    --done:#2f5d52;
+    --shadow:rgba(60,40,20,.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:transparent;}
+  .wrap{
+    font-family:'Spectral',Georgia,serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 12% 8%, rgba(176,122,44,.07), transparent 40%),
+      radial-gradient(circle at 88% 0%, rgba(124,34,48,.06), transparent 45%),
+      var(--paper);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding:34px 20px 70px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{max-width:1080px;margin:0 auto;}
+
+  /* ---------- HEADER ---------- */
+  header.masthead{
+    border-bottom:3px double var(--ink);
+    padding-bottom:18px;margin-bottom:6px;position:relative;
+  }
+  .kicker{
+    font-family:'Fraunces',serif;font-weight:600;letter-spacing:.34em;
+    text-transform:uppercase;font-size:11px;color:var(--ox);
+    margin:0 0 8px;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:800;font-size:clamp(30px,5.4vw,52px);
+    line-height:.98;margin:0;letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;color:var(--ox);font-weight:500;}
+  .sub{
+    font-size:15px;color:var(--ink-soft);margin:12px 0 0;max-width:62ch;
+    font-style:italic;
+  }
+
+  /* ---------- DASH ---------- */
+  .dash{
+    display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;
+    margin:26px 0 34px;padding:20px 24px;background:var(--card);
+    border:1px solid var(--line);border-radius:3px;
+    box-shadow:0 14px 30px -22px var(--shadow);
+  }
+  .ring-wrap{display:flex;align-items:center;gap:18px;}
+  .ring{position:relative;width:96px;height:96px;flex:none;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .pct{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;font-family:'Fraunces',serif;
+  }
+  .ring .pct b{font-size:26px;font-weight:800;line-height:1;}
+  .ring .pct span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px;}
+  .legend{font-size:13.5px;color:var(--ink-soft);line-height:1.55;}
+  .legend b{color:var(--ink);font-weight:600;}
+  .stats{display:flex;gap:0;flex-wrap:wrap;border-left:1px solid var(--line);}
+  .stat{padding:4px 22px;border-right:1px dashed var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .n{font-family:'Fraunces',serif;font-weight:800;font-size:30px;line-height:1;color:var(--ox);}
+  .stat .l{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px;}
+
+  /* ---------- SECTION TITLES ---------- */
+  .sectitle{
+    font-family:'Fraunces',serif;font-weight:600;font-size:13px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--ink);margin:46px 0 18px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .sectitle::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  /* ---------- DAY CARDS ---------- */
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+  .day{
+    background:var(--card);border:1px solid var(--line);border-radius:3px;
+    padding:0;overflow:hidden;box-shadow:0 12px 26px -22px var(--shadow);
+    display:flex;flex-direction:column;transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .day:hover{transform:translateY(-2px);box-shadow:0 20px 34px -24px var(--shadow);}
+  .day.simulacro{border-color:var(--ox);border-width:1.5px;}
+  .day-head{
+    display:flex;align-items:baseline;gap:12px;padding:16px 18px 12px;
+    background:linear-gradient(180deg,var(--paper-2),transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .day-num{
+    font-family:'Fraunces',serif;font-weight:800;font-size:13px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ox);white-space:nowrap;
+  }
+  .day-focus{font-family:'Fraunces',serif;font-weight:600;font-size:16.5px;line-height:1.15;}
+  .day-tag{
+    margin-left:auto;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+    padding:3px 9px;border-radius:20px;white-space:nowrap;font-family:'Spectral';
+  }
+  .tag-v1{background:rgba(47,93,82,.13);color:var(--teal);}
+  .tag-v2{background:rgba(176,122,44,.16);color:var(--ochre);}
+  .tag-sim{background:var(--ox);color:#fbf7ef;}
+  .tasks{list-style:none;margin:0;padding:8px 14px 14px;flex:1;}
+  .tasks li{margin:2px 0;}
+  .task{
+    display:flex;gap:11px;align-items:flex-start;padding:8px 8px;border-radius:4px;
+    cursor:pointer;user-select:none;transition:background .14s;
+  }
+  .task:hover{background:var(--paper-2);}
+  .box{
+    flex:none;width:19px;height:19px;border:1.5px solid var(--ink-soft);border-radius:3px;
+    margin-top:2px;display:flex;align-items:center;justify-content:center;
+    transition:all .16s ease;background:var(--paper);
+  }
+  .box svg{width:12px;height:12px;opacity:0;transform:scale(.4);transition:all .16s ease;}
+  .task.on .box{background:var(--done);border-color:var(--done);}
+  .task.on .box svg{opacity:1;transform:scale(1);}
+  .task .txt{font-size:14px;line-height:1.4;}
+  .task .txt small{display:block;color:var(--ink-soft);font-size:12px;font-style:italic;margin-top:1px;}
+  .task.on .txt{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--line);}
+  .pill{
+    display:inline-block;font-family:'Fraunces',serif;font-weight:600;font-size:11px;
+    color:var(--ox);background:rgba(124,34,48,.08);border:1px solid rgba(124,34,48,.2);
+    border-radius:3px;padding:0 6px;margin-right:4px;
+  }
+
+  /* ---------- TEMAS / DEMOS ---------- */
+  .temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;}
+  .tema{
+    background:var(--card);border:1px solid var(--line);border-radius:3px;
+    box-shadow:0 12px 26px -24px var(--shadow);overflow:hidden;
+    border-left:4px solid var(--bl,var(--teal));
+  }
+  .tema-head{padding:14px 16px 10px;cursor:pointer;display:flex;align-items:center;gap:10px;}
+  .tema-code{
+    font-family:'Fraunces',serif;font-weight:800;font-size:13px;color:#fff;
+    background:var(--bl,var(--teal));border-radius:3px;padding:3px 8px;white-space:nowrap;
+  }
+  .tema-name{font-family:'Fraunces',serif;font-weight:600;font-size:14.5px;line-height:1.15;flex:1;}
+  .tema-meta{font-size:11px;color:var(--ink-soft);white-space:nowrap;font-family:'Spectral';}
+  .chev{transition:transform .2s;flex:none;color:var(--ink-soft);}
+  .tema.open .chev{transform:rotate(90deg);}
+  .demos{max-height:0;overflow:hidden;transition:max-height .3s ease;border-top:1px solid transparent;}
+  .tema.open .demos{max-height:640px;border-top:1px solid var(--line);}
+  .demos-inner{padding:6px 14px 12px;}
+  .demos-inner .lbl{
+    font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ox);
+    margin:8px 4px 4px;font-family:'Fraunces';font-weight:600;
+  }
+  .demo{
+    display:flex;gap:10px;align-items:flex-start;padding:6px 6px;border-radius:4px;cursor:pointer;
+  }
+  .demo:hover{background:var(--paper-2);}
+  .demo .box{width:17px;height:17px;}
+  .demo .dtxt{font-size:13px;line-height:1.35;}
+  .demo.on .dtxt{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--line);}
+  .flag{
+    margin:10px 4px 2px;display:flex;align-items:center;gap:8px;cursor:pointer;
+    font-size:12.5px;color:var(--ink-soft);font-style:italic;user-select:none;
+  }
+  .flag .fbox{
+    width:16px;height:16px;border:1.5px solid var(--ox-soft);border-radius:50%;flex:none;
+    display:flex;align-items:center;justify-content:center;transition:.15s;
+  }
+  .flag.on .fbox{background:var(--ox);border-color:var(--ox);}
+  .flag.on .fbox::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff;}
+  .flag.on{color:var(--ox);font-weight:600;}
+
+  /* ---------- TIPS ---------- */
+  .tips{
+    margin-top:46px;background:var(--card);border:1px solid var(--line);
+    border-left:4px solid var(--ochre);border-radius:3px;padding:20px 26px;
+    box-shadow:0 12px 26px -24px var(--shadow);
+  }
+  .tips h3{font-family:'Fraunces',serif;font-weight:700;font-size:18px;margin:0 0 12px;}
+  .tips ul{margin:0;padding-left:20px;}
+  .tips li{font-size:14px;line-height:1.6;margin:6px 0;}
+  .tips b{color:var(--ox);}
+
+  .footnote{
+    text-align:center;margin-top:38px;font-size:12px;color:var(--ink-soft);font-style:italic;
+  }
+  .reset{
+    background:none;border:1px solid var(--line);color:var(--ink-soft);font-family:'Spectral';
+    font-size:11.5px;padding:6px 14px;border-radius:3px;cursor:pointer;letter-spacing:.06em;
+    transition:.15s;
+  }
+  .reset:hover{border-color:var(--ox);color:var(--ox);}
+
+  @media(max-width:520px){
+    .dash{grid-template-columns:1fr;gap:18px;}
+    .stats{border-left:none;border-top:1px solid var(--line);padding-top:14px;}
+    .stat{padding:4px 16px;}
+  }
+</style>
+
+</head><body><div class="wrap"><div class="sheet">
+
+  <header class="masthead">
+    <p class="kicker">Oposición · Matemáticas · EE.MM.</p>
+    <h1>Diez días para <em>clavarlos</em></h1>
+    <p class="sub">Plan de repaso en repetición espaciada para 12 temas. Dos vueltas completas, agrupación por bloques afines y prioridad absoluta a las demostraciones — que es donde se decide el tema.</p>
+  </header>
+
+  <div class="dash">
+    <div class="ring-wrap">
+      <div class="ring">
+        <svg width="96" height="96" viewBox="0 0 96 96">
+          <circle cx="48" cy="48" r="40" fill="none" stroke="var(--line)" stroke-width="9"></circle>
+          <circle id="ringfg" cx="48" cy="48" r="40" fill="none" stroke="var(--ox)" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" style="stroke-dashoffset: 241.248;"></circle>
+        </svg>
+        <div class="pct"><b id="pctNum">4%</b><span>completado</span></div>
+      </div>
+      <div class="legend">
+        <b>Cómo se usa:</b> cada día tiene 2 temas en primera vuelta.<br>
+        Marca cada paso al hacerlo. En el panel de temas,<br>
+        señala con el círculo rojo las demostraciones <b>flojas</b>.
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n" id="sDias">1/10</div><div class="l">Días</div></div>
+      <div class="stat"><div class="n" id="sDemos">0/51</div><div class="l">Demostraciones</div></div>
+      <div class="stat"><div class="n" id="sFlojas">0</div><div class="l">A reforzar</div></div>
+    </div>
+  </div>
+
+  <div class="sectitle">Vuelta 1 · Reconstrucción tema a tema</div>
+  <div class="days" id="daysV1"><div class="day ">
+      <div class="day-head">
+        <div><div class="day-num">Día 1</div><div class="day-focus">Álgebra lineal</div></div>
+        <span class="day-tag tag-v1">Vuelta 1</span>
+      </div>
+      <ul class="tasks"><li><div class="task on" data-task="v1-0-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T16</span>Sistemas de ecuaciones lineales<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task on" data-task="v1-0-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T18</span>Matrices<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task on" data-task="v1-0-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">Enlaza ambos: el rango y |A| conectan los dos temas.<small>5 min de repaso cruzado</small></div></div></li></ul></div><div class="day ">
+      <div class="day-head">
+        <div><div class="day-num">Día 2</div><div class="day-focus">Recuento y sucesiones</div></div>
+        <span class="day-tag tag-v1">Vuelta 1</span>
+      </div>
+      <ul class="tasks"><li><div class="task " data-task="v1-1-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T3</span>Técnicas de recuento. Combinatoria<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task " data-task="v1-1-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T8</span>Sucesiones. Progresiones<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task " data-task="v1-1-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">Fíjate: Stifel aparece en los dos temas.<small>5 min de repaso cruzado</small></div></div></li></ul></div><div class="day ">
+      <div class="day-head">
+        <div><div class="day-num">Día 3</div><div class="day-focus">Funciones y límites</div></div>
+        <span class="day-tag tag-v1">Vuelta 1</span>
+      </div>
+      <ul class="tasks"><li><div class="task " data-task="v1-2-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T21</span>Funciones reales de variable real<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task " data-task="v1-2-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T25</span>Límites y continuidad. Bolzano<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task " data-task="v1-2-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">T21 es la base de todo el bloque de análisis.<small>5 min de repaso cruzado</small></div></div></li></ul></div><div class="day ">
+      <div class="day-head">
+        <div><div class="day-num">Día 4</div><div class="day-focus">Derivadas y representación</div></div>
+        <span class="day-tag tag-v1">Vuelta 1</span>
+      </div>
+      <ul class="tasks"><li><div class="task " data-task="v1-3-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T26</span>Derivadas<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task " data-task="v1-3-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T28</span>Estudio global de funciones<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task " data-task="v1-3-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">T28 usa Taylor: repásalo aunque no entre en tu lista.<small>5 min de repaso cruzado</small></div></div></li></ul></div><div class="day ">
+      <div class="day-head">
+        <div><div class="day-num">Día 5</div><div class="day-focus">Exp/log y circulares</div></div>
+        <span class="day-tag tag-v1">Vuelta 1</span>
+      </div>
+      <ul class="tasks"><li><div class="task " data-task="v1-4-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T22</span>Función exponencial y logarítmica<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task " data-task="v1-4-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T23</span>Funciones circulares e hiperbólicas<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task " data-task="v1-4-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">Las hiperbólicas se definen desde la exponencial.<small>5 min de repaso cruzado</small></div></div></li></ul></div><div class="day ">
+      <div class="day-head">
+        <div><div class="day-num">Día 6</div><div class="day-focus">Geometría métrica</div></div>
+        <span class="day-tag tag-v1">Vuelta 1</span>
+      </div>
+      <ul class="tasks"><li><div class="task " data-task="v1-5-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T52</span>Producto escalar, vectorial y mixto<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task " data-task="v1-5-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><span class="pill">T53</span>Relaciones métricas<small>Índice de memoria → desarrollo escrito → demostraciones</small></div></div></li><li><div class="task " data-task="v1-5-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">T53 es pura aplicación de T52: estúdialos juntos.<small>5 min de repaso cruzado</small></div></div></li></ul></div></div>
+
+  <div class="sectitle">Vuelta 2 · Demostraciones y simulacros</div>
+  <div class="days" id="daysV2"><div class="day simulacro">
+      <div class="day-head">
+        <div><div class="day-num">Día 7</div><div class="day-focus">Simulacro 1 + álgebra/recuento</div></div>
+        <span class="day-tag tag-sim">Simulacro</span>
+      </div>
+      <ul class="tasks"><li><div class="task " data-task="v2-0-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><b>Simulacro:</b> un tema completo a elegir entre T16 y T18.<small>Cronometrado, a mano, sin material</small></div></div></li><li><div class="task " data-task="v2-0-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">Repaso activo de índices: T16 · T18 · T3 · T8<small>Solo guion + demostraciones marcadas como flojas</small></div></div></li></ul></div><div class="day ">
+      <div class="day-head">
+        <div><div class="day-num">Día 8</div><div class="day-focus">Demostraciones · Análisis I</div></div>
+        <span class="day-tag tag-v2">Vuelta 2</span>
+      </div>
+      <ul class="tasks"><li><div class="task " data-task="v2-1-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">Demostraciones de T21 · T22 · T25<small>Reprodúcelas sin apoyo</small></div></div></li><li><div class="task " data-task="v2-1-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">Repaso relámpago de índices de esos 3 temas<small>10 min</small></div></div></li></ul></div><div class="day simulacro">
+      <div class="day-head">
+        <div><div class="day-num">Día 9</div><div class="day-focus">Simulacro 2 + Análisis II</div></div>
+        <span class="day-tag tag-sim">Simulacro</span>
+      </div>
+      <ul class="tasks"><li><div class="task " data-task="v2-2-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><b>Simulacro:</b> un tema del bloque de análisis (T25, T26 o T28).<small>Cronometrado, a mano, sin material</small></div></div></li><li><div class="task " data-task="v2-2-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">Demostraciones de T23 · T26 · T28<small>Foco en Taylor y Leibniz</small></div></div></li></ul></div><div class="day simulacro">
+      <div class="day-head">
+        <div><div class="day-num">Día 10</div><div class="day-focus">Cierre · Geometría + global</div></div>
+        <span class="day-tag tag-sim">Simulacro</span>
+      </div>
+      <ul class="tasks"><li><div class="task " data-task="v2-3-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">Repaso de T52 · T53 (índices + demostraciones)<small>No los has tocado desde el día 6</small></div></div></li><li><div class="task " data-task="v2-3-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt">Repaso relámpago de TODAS las demostraciones flojas<small>Revisa los círculos rojos del panel</small></div></div></li><li><div class="task " data-task="v2-3-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+        <div class="txt"><b>Simulacro final corto:</b> escribe 4 índices al azar en 20 min.<small>Confianza para el día clave</small></div></div></li></ul></div></div>
+
+  <div class="sectitle">Tus 12 temas · Demostraciones clave</div>
+  <div class="temas" id="temas"><div class="tema " style="--bl:#2f5d52" data-tema="t16">
+      <div class="tema-head" data-toggle="t16">
+        <span class="tema-code">T16</span>
+        <span class="tema-name">Sistemas de ecuaciones lineales</span>
+        <span class="tema-meta">0/4 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t16-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Teorema de equivalencia de sistemas</div></div><div class="demo " data-demo="t16-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Teorema de Rouché-Fröbenius (a, b y c)</div></div><div class="demo " data-demo="t16-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Regla de Cramer</div></div><div class="demo " data-demo="t16-3">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Método de Gauss / Gauss-Jordan</div></div>
+        <div class="flag " data-flag="t16"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div><div class="tema " style="--bl:#2f5d52" data-tema="t18">
+      <div class="tema-head" data-toggle="t18">
+        <span class="tema-code">T18</span>
+        <span class="tema-name">Matrices</span>
+        <span class="tema-meta">0/5 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t18-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Descomposición simétrica + antisimétrica</div></div><div class="demo " data-demo="t18-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Unicidad de la matriz inversa</div></div><div class="demo " data-demo="t18-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">A invertible ⇔ |A|≠0</div></div><div class="demo " data-demo="t18-3">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Inversa por matriz de adjuntos</div></div><div class="demo " data-demo="t18-4">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">(A·B)⁻¹ = B⁻¹·A⁻¹</div></div>
+        <div class="flag " data-flag="t18"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div><div class="tema " style="--bl:#2f5d52" data-tema="t3">
+      <div class="tema-head" data-toggle="t3">
+        <span class="tema-code">T3</span>
+        <span class="tema-name">Técnicas de recuento. Combinatoria</span>
+        <span class="tema-meta">0/4 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t3-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Fórmula de Stifel</div></div><div class="demo " data-demo="t3-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">C(m,n) a partir de V(m,n) y P(n)</div></div><div class="demo " data-demo="t3-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Binomio de Newton (argumento combinatorio)</div></div><div class="demo " data-demo="t3-3">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Principio de inclusión-exclusión</div></div>
+        <div class="flag " data-flag="t3"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div><div class="tema " style="--bl:#2f5d52" data-tema="t8">
+      <div class="tema-head" data-toggle="t8">
+        <span class="tema-code">T8</span>
+        <span class="tema-name">Sucesiones. Progresiones</span>
+        <span class="tema-meta">0/5 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t8-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">P. aritmética = recurrente de orden 2</div></div><div class="demo " data-demo="t8-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Suma de n términos (aritm. y geom.)</div></div><div class="demo " data-demo="t8-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Diferencia k-ésima (inducción)</div></div><div class="demo " data-demo="t8-3">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Término general vía diferencias</div></div><div class="demo " data-demo="t8-4">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Suma serie geométrica con |r|&lt;1</div></div>
+        <div class="flag " data-flag="t8"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div><div class="tema " style="--bl:#7c2230" data-tema="t21">
+      <div class="tema-head" data-toggle="t21">
+        <span class="tema-code">T21</span>
+        <span class="tema-name">Funciones reales de variable real</span>
+        <span class="tema-meta">0/3 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t21-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">f⁻¹ es función ⇔ f inyectiva</div></div><div class="demo " data-demo="t21-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Forma canónica de la cuadrática (vértice)</div></div><div class="demo " data-demo="t21-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Propiedades de la composición</div></div>
+        <div class="flag " data-flag="t21"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div><div class="tema " style="--bl:#7c2230" data-tema="t22">
+      <div class="tema-head" data-toggle="t22">
+        <span class="tema-code">T22</span>
+        <span class="tema-name">Función exponencial y logarítmica</span>
+        <span class="tema-meta">0/5 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t22-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Ln(x·t) = Ln x + Ln t</div></div><div class="demo " data-demo="t22-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">exp′(x) = exp(x)</div></div><div class="demo " data-demo="t22-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">exp(x+t) = exp(x)·exp(t)</div></div><div class="demo " data-demo="t22-3">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Fórmula del cambio de base</div></div><div class="demo " data-demo="t22-4">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Derivadas sucesivas</div></div>
+        <div class="flag " data-flag="t22"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div><div class="tema " style="--bl:#7c2230" data-tema="t23">
+      <div class="tema-head" data-toggle="t23">
+        <span class="tema-code">T23</span>
+        <span class="tema-name">Funciones circulares e hiperbólicas</span>
+        <span class="tema-meta">0/4 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t23-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">(sen x)′ = cos x por definición</div></div><div class="demo " data-demo="t23-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">ch²x − sh²x = 1</div></div><div class="demo " data-demo="t23-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Inversas hiperbólicas (cálculo analítico)</div></div><div class="demo " data-demo="t23-3">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Derivadas de arcsen, arctg, argsh…</div></div>
+        <div class="flag " data-flag="t23"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div><div class="tema " style="--bl:#7c2230" data-tema="t25">
+      <div class="tema-head" data-toggle="t25">
+        <span class="tema-code">T25</span>
+        <span class="tema-name">Límites y continuidad. Bolzano</span>
+        <span class="tema-meta">0/5 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t25-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Teorema fundamental del límite (sucesiones)</div></div><div class="demo " data-demo="t25-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Criterio de Cauchy</div></div><div class="demo " data-demo="t25-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Álgebra de límites</div></div><div class="demo " data-demo="t25-3">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Teorema de Bolzano</div></div><div class="demo " data-demo="t25-4">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Acotación y Bolzano-Weierstrass</div></div>
+        <div class="flag " data-flag="t25"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div><div class="tema " style="--bl:#7c2230" data-tema="t26">
+      <div class="tema-head" data-toggle="t26">
+        <span class="tema-code">T26</span>
+        <span class="tema-name">Derivadas</span>
+        <span class="tema-meta">0/5 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t26-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Derivable ⇒ continua</div></div><div class="demo " data-demo="t26-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Regla de la cadena</div></div><div class="demo " data-demo="t26-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Derivada de la función inversa</div></div><div class="demo " data-demo="t26-3">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Fórmula de Leibniz (inducción)</div></div><div class="demo " data-demo="t26-4">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Rolle · Cauchy/valor medio · L′Hôpital</div></div>
+        <div class="flag " data-flag="t26"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div><div class="tema " style="--bl:#7c2230" data-tema="t28">
+      <div class="tema-head" data-toggle="t28">
+        <span class="tema-code">T28</span>
+        <span class="tema-name">Estudio global de funciones</span>
+        <span class="tema-meta">0/3 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t28-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Criterio de máx./mín. con Taylor (nª derivada)</div></div><div class="demo " data-demo="t28-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Criterio de concavidad/inflexión con Taylor</div></div><div class="demo " data-demo="t28-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Ejemplo práctico completo de representación</div></div>
+        <div class="flag " data-flag="t28"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div><div class="tema " style="--bl:#b07a2c" data-tema="t52">
+      <div class="tema-head" data-toggle="t52">
+        <span class="tema-code">T52</span>
+        <span class="tema-name">Producto escalar, vectorial y mixto</span>
+        <span class="tema-meta">0/4 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t52-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Desigualdad de Cauchy-Schwarz</div></div><div class="demo " data-demo="t52-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Desigualdad triangular (Minkowski)</div></div><div class="demo " data-demo="t52-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Expresión analítica del producto vectorial</div></div><div class="demo " data-demo="t52-3">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Interpretación geométrica (área y volumen)</div></div>
+        <div class="flag " data-flag="t52"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div><div class="tema " style="--bl:#b07a2c" data-tema="t53">
+      <div class="tema-head" data-toggle="t53">
+        <span class="tema-code">T53</span>
+        <span class="tema-name">Relaciones métricas</span>
+        <span class="tema-meta">0/4 demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        <div class="demo " data-demo="t53-0">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Distancia de un punto a un plano</div></div><div class="demo " data-demo="t53-1">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Distancia entre dos rectas que se cruzan</div></div><div class="demo " data-demo="t53-2">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Cálculo de la perpendicular común</div></div><div class="demo " data-demo="t53-3">
+        <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div><div class="dtxt">Ángulos recta-plano y plano-plano</div></div>
+        <div class="flag " data-flag="t53"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div></div>
+
+  <div class="tips">
+    <h3>Método para cada tema (40–55 min)</h3>
+    <ul>
+      <li><b>1. Índice de memoria (5 min).</b> Escribe el guion del tema sin mirar. Es tu mapa: si el índice sale fluido, el desarrollo te seguirá.</li>
+      <li><b>2. Desarrollo escrito (25–30 min).</b> Redacta como si fuera el examen, con notación cuidada. No leas el tema: recuérdalo y solo después contrasta.</li>
+      <li><b>3. Demostraciones (15 min).</b> Reproduce las del panel <b>sin apoyo</b>. Las que se atasquen → círculo rojo «a reforzar».</li>
+      <li><b>4. Introducción histórica + conclusión.</b> Memoriza 3–4 datos (autor, fecha, aportación) y la relación con el currículo (RD 1105/2014 y Decreto 40/2015 de CLM). Dan puntos fáciles y son transferibles entre temas.</li>
+      <li><b>Simulacro:</b> un tema completo, cronometrado, a mano, sin material. Es la única forma de saber si lo tienes de verdad.</li>
+    </ul>
+  </div>
+
+  <p class="footnote">
+    Tu progreso se guarda solo en este dispositivo. &nbsp;
+    <button class="reset" id="resetBtn">Reiniciar progreso</button>
+  </p>
+
+</div></div>
+
+<script>
+const CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fbf7ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+// ---- TEMA DATA ----
+const BLOQUES = {
+  alg:{c:'#2f5d52', name:'Álgebra lineal y discreta'},
+  ana:{c:'#7c2230', name:'Análisis'},
+  geo:{c:'#b07a2c', name:'Geometría'}
+};
+const TEMAS = [
+  {id:'t16', code:'T16', bloque:'alg', name:'Sistemas de ecuaciones lineales',
+    demos:['Teorema de equivalencia de sistemas','Teorema de Rouché-Fröbenius (a, b y c)','Regla de Cramer','Método de Gauss / Gauss-Jordan']},
+  {id:'t18', code:'T18', bloque:'alg', name:'Matrices',
+    demos:['Descomposición simétrica + antisimétrica','Unicidad de la matriz inversa','A invertible ⇔ |A|≠0','Inversa por matriz de adjuntos','(A·B)⁻¹ = B⁻¹·A⁻¹']},
+  {id:'t3', code:'T3', bloque:'alg', name:'Técnicas de recuento. Combinatoria',
+    demos:['Fórmula de Stifel','C(m,n) a partir de V(m,n) y P(n)','Binomio de Newton (argumento combinatorio)','Principio de inclusión-exclusión']},
+  {id:'t8', code:'T8', bloque:'alg', name:'Sucesiones. Progresiones',
+    demos:['P. aritmética = recurrente de orden 2','Suma de n términos (aritm. y geom.)','Diferencia k-ésima (inducción)','Término general vía diferencias','Suma serie geométrica con |r|<1']},
+  {id:'t21', code:'T21', bloque:'ana', name:'Funciones reales de variable real',
+    demos:['f⁻¹ es función ⇔ f inyectiva','Forma canónica de la cuadrática (vértice)','Propiedades de la composición']},
+  {id:'t22', code:'T22', bloque:'ana', name:'Función exponencial y logarítmica',
+    demos:['Ln(x·t) = Ln x + Ln t','exp′(x) = exp(x)','exp(x+t) = exp(x)·exp(t)','Fórmula del cambio de base','Derivadas sucesivas']},
+  {id:'t23', code:'T23', bloque:'ana', name:'Funciones circulares e hiperbólicas',
+    demos:['(sen x)′ = cos x por definición','ch²x − sh²x = 1','Inversas hiperbólicas (cálculo analítico)','Derivadas de arcsen, arctg, argsh…']},
+  {id:'t25', code:'T25', bloque:'ana', name:'Límites y continuidad. Bolzano',
+    demos:['Teorema fundamental del límite (sucesiones)','Criterio de Cauchy','Álgebra de límites','Teorema de Bolzano','Acotación y Bolzano-Weierstrass']},
+  {id:'t26', code:'T26', bloque:'ana', name:'Derivadas',
+    demos:['Derivable ⇒ continua','Regla de la cadena','Derivada de la función inversa','Fórmula de Leibniz (inducción)','Rolle · Cauchy/valor medio · L′Hôpital']},
+  {id:'t28', code:'T28', bloque:'ana', name:'Estudio global de funciones',
+    demos:['Criterio de máx./mín. con Taylor (nª derivada)','Criterio de concavidad/inflexión con Taylor','Ejemplo práctico completo de representación']},
+  {id:'t52', code:'T52', bloque:'geo', name:'Producto escalar, vectorial y mixto',
+    demos:['Desigualdad de Cauchy-Schwarz','Desigualdad triangular (Minkowski)','Expresión analítica del producto vectorial','Interpretación geométrica (área y volumen)']},
+  {id:'t53', code:'T53', bloque:'geo', name:'Relaciones métricas',
+    demos:['Distancia de un punto a un plano','Distancia entre dos rectas que se cruzan','Cálculo de la perpendicular común','Ángulos recta-plano y plano-plano']},
+];
+const TOTAL_DEMOS = TEMAS.reduce((s,t)=>s+t.demos.length,0);
+
+// ---- DAY DATA ----
+const t = (id) => { const x = TEMAS.find(t=>t.id===id); return `<span class="pill">${x.code}</span>${x.name}`; };
+const studyTask = (id) => ({txt:t(id), sub:'Índice de memoria → desarrollo escrito → demostraciones'});
+
+const DAYS_V1 = [
+  {n:'Día 1', tag:'v1', focus:'Álgebra lineal', tasks:[studyTask('t16'), studyTask('t18'),
+     {txt:'Enlaza ambos: el rango y |A| conectan los dos temas.', sub:'5 min de repaso cruzado'}]},
+  {n:'Día 2', tag:'v1', focus:'Recuento y sucesiones', tasks:[studyTask('t3'), studyTask('t8'),
+     {txt:'Fíjate: Stifel aparece en los dos temas.', sub:'5 min de repaso cruzado'}]},
+  {n:'Día 3', tag:'v1', focus:'Funciones y límites', tasks:[studyTask('t21'), studyTask('t25'),
+     {txt:'T21 es la base de todo el bloque de análisis.', sub:'5 min de repaso cruzado'}]},
+  {n:'Día 4', tag:'v1', focus:'Derivadas y representación', tasks:[studyTask('t26'), studyTask('t28'),
+     {txt:'T28 usa Taylor: repásalo aunque no entre en tu lista.', sub:'5 min de repaso cruzado'}]},
+  {n:'Día 5', tag:'v1', focus:'Exp/log y circulares', tasks:[studyTask('t22'), studyTask('t23'),
+     {txt:'Las hiperbólicas se definen desde la exponencial.', sub:'5 min de repaso cruzado'}]},
+  {n:'Día 6', tag:'v1', focus:'Geometría métrica', tasks:[studyTask('t52'), studyTask('t53'),
+     {txt:'T53 es pura aplicación de T52: estúdialos juntos.', sub:'5 min de repaso cruzado'}]},
+];
+const DAYS_V2 = [
+  {n:'Día 7', tag:'sim', focus:'Simulacro 1 + álgebra/recuento', tasks:[
+     {txt:'<b>Simulacro:</b> un tema completo a elegir entre T16 y T18.', sub:'Cronometrado, a mano, sin material'},
+     {txt:'Repaso activo de índices: T16 · T18 · T3 · T8', sub:'Solo guion + demostraciones marcadas como flojas'}]},
+  {n:'Día 8', tag:'v2', focus:'Demostraciones · Análisis I', tasks:[
+     {txt:'Demostraciones de T21 · T22 · T25', sub:'Reprodúcelas sin apoyo'},
+     {txt:'Repaso relámpago de índices de esos 3 temas', sub:'10 min'}]},
+  {n:'Día 9', tag:'sim', focus:'Simulacro 2 + Análisis II', tasks:[
+     {txt:'<b>Simulacro:</b> un tema del bloque de análisis (T25, T26 o T28).', sub:'Cronometrado, a mano, sin material'},
+     {txt:'Demostraciones de T23 · T26 · T28', sub:'Foco en Taylor y Leibniz'}]},
+  {n:'Día 10', tag:'sim', focus:'Cierre · Geometría + global', tasks:[
+     {txt:'Repaso de T52 · T53 (índices + demostraciones)', sub:'No los has tocado desde el día 6'},
+     {txt:'Repaso relámpago de TODAS las demostraciones flojas', sub:'Revisa los círculos rojos del panel'},
+     {txt:'<b>Simulacro final corto:</b> escribe 4 índices al azar en 20 min.', sub:'Confianza para el día clave'}]},
+];
+
+// ---- STATE ----
+let state = {tasks:{}, demos:{}, flags:{}, open:{}};
+const KEY = 'oposicion-repaso-v1';
+
+async function load(){
+  try{ const r = await window.storage.get(KEY); if(r&&r.value) state = JSON.parse(r.value); }
+  catch(e){ /* primera vez o sin storage */ }
+}
+async function save(){
+  try{ await window.storage.set(KEY, JSON.stringify(state)); }catch(e){}
+}
+
+// ---- RENDER ----
+function renderDays(list, mount, prefix){
+  mount.innerHTML = list.map((d,di)=>{
+    const tagcls = d.tag==='v1'?'tag-v1':d.tag==='v2'?'tag-v2':'tag-sim';
+    const taglbl = d.tag==='v1'?'Vuelta 1':d.tag==='v2'?'Vuelta 2':'Simulacro';
+    const tasks = d.tasks.map((tk,ti)=>{
+      const key=`${prefix}-${di}-${ti}`; const on=state.tasks[key]?'on':'';
+      return `<li><div class="task ${on}" data-task="${key}">
+        <div class="box">${CHK}</div>
+        <div class="txt">${tk.txt}${tk.sub?`<small>${tk.sub}</small>`:''}</div></div></li>`;
+    }).join('');
+    return `<div class="day ${d.tag==='sim'?'simulacro':''}">
+      <div class="day-head">
+        <div><div class="day-num">${d.n}</div><div class="day-focus">${d.focus}</div></div>
+        <span class="day-tag ${tagcls}">${taglbl}</span>
+      </div>
+      <ul class="tasks">${tasks}</ul></div>`;
+  }).join('');
+}
+
+function renderTemas(){
+  const mount = document.getElementById('temas');
+  mount.innerHTML = TEMAS.map(tm=>{
+    const bl = BLOQUES[tm.bloque];
+    const open = state.open[tm.id]?'open':'';
+    const doneCount = tm.demos.filter((_,i)=>state.demos[`${tm.id}-${i}`]).length;
+    const flag = state.flags[tm.id]?'on':'';
+    const demos = tm.demos.map((dm,i)=>{
+      const on=state.demos[`${tm.id}-${i}`]?'on':'';
+      return `<div class="demo ${on}" data-demo="${tm.id}-${i}">
+        <div class="box">${CHK}</div><div class="dtxt">${dm}</div></div>`;
+    }).join('');
+    return `<div class="tema ${open}" style="--bl:${bl.c}" data-tema="${tm.id}">
+      <div class="tema-head" data-toggle="${tm.id}">
+        <span class="tema-code">${tm.code}</span>
+        <span class="tema-name">${tm.name}</span>
+        <span class="tema-meta">${doneCount}/${tm.demos.length} demos</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="demos"><div class="demos-inner">
+        <div class="lbl">Demostraciones clave</div>
+        ${demos}
+        <div class="flag ${flag}" data-flag="${tm.id}"><span class="fbox"></span>Marcar este tema como «a reforzar»</div>
+      </div></div></div>`;
+  }).join('');
+}
+
+function updateDash(){
+  // demos progress drives the ring
+  const dDemos = Object.keys(state.demos).filter(k=>state.demos[k]).length;
+  const dTasks = Object.keys(state.tasks).filter(k=>state.tasks[k]).length;
+  const totalTasks = DAYS_V1.reduce((s,d)=>s+d.tasks.length,0)+DAYS_V2.reduce((s,d)=>s+d.tasks.length,0);
+  const pct = Math.round(((dDemos+dTasks)/(TOTAL_DEMOS+totalTasks))*100);
+  document.getElementById('pctNum').textContent = pct+'%';
+  document.getElementById('ringfg').style.strokeDashoffset = 251.3*(1-pct/100);
+  document.getElementById('sDemos').textContent = dDemos+'/'+TOTAL_DEMOS;
+  document.getElementById('sFlojas').textContent = Object.keys(state.flags).filter(k=>state.flags[k]).length;
+  // days fully complete
+  let daysDone=0;
+  DAYS_V1.forEach((d,di)=>{ if(d.tasks.every((_,ti)=>state.tasks[`v1-${di}-${ti}`])) daysDone++; });
+  DAYS_V2.forEach((d,di)=>{ if(d.tasks.every((_,ti)=>state.tasks[`v2-${di}-${ti}`])) daysDone++; });
+  document.getElementById('sDias').textContent = daysDone+'/10';
+}
+
+function renderAll(){
+  renderDays(DAYS_V1, document.getElementById('daysV1'), 'v1');
+  renderDays(DAYS_V2, document.getElementById('daysV2'), 'v2');
+  renderTemas();
+  updateDash();
+}
+
+// ---- EVENTS ----
+document.addEventListener('click', async (e)=>{
+  const task = e.target.closest('[data-task]');
+  if(task){ const k=task.dataset.task; state.tasks[k]=!state.tasks[k]; task.classList.toggle('on'); updateDash(); save(); return; }
+
+  const tog = e.target.closest('[data-toggle]');
+  if(tog){ const id=tog.dataset.toggle; state.open[id]=!state.open[id];
+    document.querySelector(`[data-tema="${id}"]`).classList.toggle('open'); save(); return; }
+
+  const demo = e.target.closest('[data-demo]');
+  if(demo){ const k=demo.dataset.demo; state.demos[k]=!state.demos[k]; demo.classList.toggle('on');
+    // update count label
+    const id=k.split('-')[0]; const tm=TEMAS.find(t=>t.id===id);
+    const cnt=tm.demos.filter((_,i)=>state.demos[`${id}-${i}`]).length;
+    document.querySelector(`[data-tema="${id}"] .tema-meta`).textContent=`${cnt}/${tm.demos.length} demos`;
+    updateDash(); save(); return; }
+
+  const flag = e.target.closest('[data-flag]');
+  if(flag){ const id=flag.dataset.flag; state.flags[id]=!state.flags[id]; flag.classList.toggle('on'); updateDash(); save(); return; }
+});
+
+document.getElementById('resetBtn').addEventListener('click', async ()=>{
+  state={tasks:{},demos:{},flags:{},open:{}}; await save(); renderAll();
+});
+
+(async()=>{ await load(); renderAll(); })();
+</script>
+</body></html>
